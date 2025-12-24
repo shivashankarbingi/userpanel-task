@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>User Panel</h2>
+        <a onclick="showSection('dashboard')">Dashboard</a>
+        <a onclick="showSection('profile')">Manage Profile</a>
+        <a onclick="showSection('password')">Change Password</a>
+        <a onclick="showSection('invoiceList')">Manage Invoice</a>
+        <a onclick="showSection('orderList')">Manage Orders</a>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+
+        <!-- Dashboard -->
+        <div id="dashboard" class="section active">
+            <h3>Dashboard</h3>
+            <p>Welcome to your dashboard.</p>
+        </div>
+
+        <!-- Profile -->
+        <div id="profile" class="section">
+            <h3>Profile Summary</h3>
+            <p><b>Name:</b> Shiva Shankar Bingi</p>
+            <p><b>Email:</b> shivashankarbingi7@gmail.com</p>
+            <p><b>Degree:</b> B.Tech</p>
+            <p><b>Mobile:</b> 9100253172</p>
+        </div>
+
+        <!-- Change Password -->
+        <div id="password" class="section">
+            <h3>Change Password</h3>
+            <input type="password" placeholder="Current Password"><br><br>
+            <input type="password" placeholder="New Password"><br><br>
+            <input type="password" placeholder="Confirm Password"><br><br>
+            <button>Update Password</button>
+        </div>
+
+        <!-- Invoice List -->
+        <div id="invoiceList" class="section">
+            <h3>Invoices</h3>
+            <table>
+                <tr>
+                    <th>Invoice No</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Action</th>
+                </tr>
+                <tr>
+                    <td>INV-1001</td>
+                    <td>10-Jan-2025</td>
+                    <td>₹2,500</td>
+                    <td><button onclick="viewInvoice(1)">View</button></td>
+                </tr>
+                <tr>
+                    <td>INV-1002</td>
+                    <td>15-Jan-2025</td>
+                    <td>₹1,800</td>
+                    <td><button onclick="viewInvoice(2)">View</button></td>
+                </tr>
+                <tr>
+                    <td>INV-1003</td>
+                    <td>22-Jan-2025</td>
+                    <td>₹3,200</td>
+                    <td><button onclick="viewInvoice(3)">View</button></td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Invoice Details -->
+        <div id="invoiceDetails" class="section">
+            <h3>Invoice Details</h3>
+            <div id="invoiceContent"></div>
+            <br>
+            <button onclick="showSection('invoiceList')">Back</button>
+        </div>
+
+        <!-- Order List -->
+        <div id="orderList" class="section">
+            <h3>Orders</h3>
+            <table>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+                <tr>
+                    <td>ORD-501</td>
+                    <td>05-Feb-2025</td>
+                    <td>Delivered</td>
+                    <td><button onclick="viewOrder(1)">View</button></td>
+                </tr>
+                <tr>
+                    <td>ORD-502</td>
+                    <td>10-Feb-2025</td>
+                    <td>Processing</td>
+                    <td><button onclick="viewOrder(2)">View</button></td>
+                </tr>
+                <tr>
+                    <td>ORD-503</td>
+                    <td>18-Feb-2025</td>
+                    <td>Cancelled</td>
+                    <td><button onclick="viewOrder(3)">View</button></td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Order Details -->
+        <div id="orderDetails" class="section">
+            <h3>Order Details</h3>
+            <div id="orderContent"></div>
+            <br>
+            <button onclick="showSection('orderList')">Back</button>
+        </div>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
